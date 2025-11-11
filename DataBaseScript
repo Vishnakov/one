@@ -1,0 +1,65 @@
+
+create table countMembers (
+	id int primary key not null,
+	name varchar not null,
+	CONSTRAINT countMembers_pk PRIMARY KEY (id)
+);
+create table specification(
+	id int not null,
+	material varchar not null,
+	int countMember,
+	int amount,
+	CONSTRAINT specification_pk PRIMARY KEY (id),
+	add constraint specification_countMembers_fk foreign key (vishn_test.countMember) references vishn_test.countMembers(id)
+);
+create table makers (
+	id int not null,
+	name varchar not null,
+	inn varchar,
+	addres varchar,
+	phone varchar,
+	CONSTRAINT makers_pk PRIMARY KEY (id)
+);
+create table products (
+	id int not null,
+	makerid int not null,
+	name varchar not null,
+	code varchar not null,
+	int amount,
+	int countMember,
+	int cost,
+	int specificationId,
+	CONSTRAINT products_pk PRIMARY KEY (id),
+	add constraint products_makers_fk foreign key (vishn_test.makerid) references vishn_test.makers(id),
+	add constraint products_countMembers_fk foreign key (vishn_test.countMember) references vishn_test.countMembers(id)
+);
+create table buyers (
+	id int not null,
+	name varchar not null,
+	inn varchar,
+	addres varchar,
+	phone varchar not null,
+	salesman bool default false,
+	buyer bool default false,
+	CONSTRAINT buyers_pk PRIMARY KEY (id)
+);
+create table orders (
+	buyerId int not null,
+	productId int not null,
+	int count,
+	int totalCost,
+	add constraint orders_buyers_fk foreign key (vishn_test.buyerId) references vishn_test.buyers(id),
+	add constraint orders_products_fk foreign key (vishn_test.productId) references vishn_test.products(id)
+);
+
+insert into vishn_test.buyers(id, name, inn, addres, phone, salesman, buyer) values
+	("000000001", "ООО \"Поставка\"", "", "г.Пятигорск", +79198634592", true, true),
+	("000000002", "ООО \"Кинотеатр Квант\"", "26320045123", "г. Железноводск, ул. Мира, 123", +79884581555", true, false),
+	("000000008", "ООО \"Новый JDTO\"", "26320045111", "г. Железноводсу", +79884581555", true, false),
+	("000000003", "ООО \"Ромашка\"", "4140784214", "г. Омск, ул. Строителей, 294", +79882584546", false, true),
+	("000000009", "ООО \"Ипподром\"", "5874045632", "г. Уфа, ул. Набережная,  37", +79627486389", true, true),
+	("000000010", "ООО \"Ассоль\"", "2629011278", "г. Калуга, ул. Пушкина, 94", +79184572398", false, true)
+
+
+
+
